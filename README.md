@@ -216,19 +216,15 @@ Although the assignment does not provide the original parameter values for compa
 
 To verify the solution, I generated the curve again using the estimated parameters and compared it with the original dataset.
 
-The validation plot produced by the program shows that the generated curve almost completely overlaps the observed data, which indicates that the optimization successfully found a consistent solution.
+The validation plot produced by the program shows that the generated curve almost completely overlaps the observed data, indicating that the optimization successfully found a consistent solution.
 
 The validation image generated during execution is stored in:
 
-```
-outputs/validation_plot.png
-```
+`outputs/validation_plot.png`
 
-If the repository is viewed on GitHub, the validation figure can be displayed below.
+### Validation Plot
 
-```markdown
 ![Validation Plot](outputs/validation_plot.png)
-```
 
 ---
 
