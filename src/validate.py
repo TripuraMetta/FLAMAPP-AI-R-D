@@ -1,44 +1,88 @@
+import os
+import json
+
 import pandas as pd
 import matplotlib.pyplot as plt
 
 from src.parametric_curve import generate_curve
 
-# Estimated parameters
-theta = 29.99947488
-M = 0.02999985
-X = 54.99913659
 
-# Load observed data
-df = pd.read_csv("data/xy_data.csv")
+def validate_results():
 
-# Generate predicted curve
-x_pred, y_pred = generate_curve(theta, M, X)
+    # -------------------------------
+    # Load optimization results
+    # -------------------------------
 
-plt.figure(figsize=(10, 8))
+    with open("outputs/optimization_results.json", "r") as f:
+        results = json.load(f)
 
-# Observed points
-plt.scatter(
-    df["x"],
-    df["y"],
-    s=10,
-    color="blue",
-    alpha=0.6,
-    label="Observed Data"
-)
+    theta = results["theta"]
+    M = results["M"]
+    X = results["X"]
 
-# Predicted curve
-plt.plot(
-    x_pred,
-    y_pred,
-    color="red",
-    linewidth=2,
-    label="Predicted Curve"
-)
+    # -------------------------------
+    # Load observed dataset
+    # -------------------------------
 
-plt.title("Observed vs Predicted Curve")
-plt.xlabel("X")
-plt.ylabel("Y")
-plt.legend()
-plt.grid(True)
+    df = pd.read_csv("data/xy_data.csv")
 
-plt.show()
+    # -------------------------------
+    # Generate predicted curve
+    # -------------------------------
+
+    x_pred, y_pred = generate_curve(theta, M, X)
+
+    # -------------------------------
+    # Create Output Folder
+    # -------------------------------
+
+    os.makedirs("outputs", exist_ok=True)
+
+    # -------------------------------
+    # Plot
+    # -------------------------------
+
+    plt.figure(figsize=(10, 8))
+
+    plt.scatter(
+        df["x"],
+        df["y"],
+        s=10,
+        color="royalblue",
+        alpha=0.6,
+        label="Observed Data"
+    )
+
+    plt.plot(
+        x_pred,
+        y_pred,
+        color="crimson",
+        linewidth=2,
+        label="Predicted Curve"
+    )
+
+    plt.title("Observed vs Predicted Curve", fontsize=16)
+
+    plt.xlabel("X Coordinate", fontsize=12)
+
+    plt.ylabel("Y Coordinate", fontsize=12)
+
+    plt.grid(True)
+
+    plt.legend()
+
+    plt.tight_layout()
+
+    plt.savefig(
+        "outputs/validation_plot.png",
+        dpi=300
+    )
+
+    plt.show()
+
+    print("\nValidation plot saved successfully.")
+    print("outputs/validation_plot.png")
+
+
+if __name__ == "__main__":
+    validate_results()
