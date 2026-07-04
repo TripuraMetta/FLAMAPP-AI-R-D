@@ -1,14 +1,20 @@
 import numpy as np
-import matplotlib.pyplot as plt
+
 
 def generate_curve(theta_deg, M, X, num_points=1500):
     """
-    Generate curve using the assignment equation.
+    Generate parametric curve.
     """
 
     theta = np.deg2rad(theta_deg)
 
-    t = np.linspace(6, 60, num_points)
+    epsilon = 1e-6
+
+    t = np.linspace(
+    6 + epsilon,
+    60 - epsilon,
+    num_points
+)
 
     x = (
         t * np.cos(theta)
@@ -31,16 +37,11 @@ def generate_curve(theta_deg, M, X, num_points=1500):
 
 if __name__ == "__main__":
 
-    x, y = generate_curve(
-        theta_deg=20,
-        M=0.01,
-        X=50
-    )
+    import matplotlib.pyplot as plt
+
+    x, y = generate_curve(20, 0.01, 50)
 
     plt.figure(figsize=(8,6))
     plt.plot(x, y)
-    plt.title("Generated Parametric Curve")
-    plt.xlabel("X")
-    plt.ylabel("Y")
     plt.grid(True)
     plt.show()
